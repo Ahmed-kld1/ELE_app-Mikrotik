@@ -1,0 +1,36 @@
+- name: adguard-home
+  descr: Network-wide ads & trackers blocking DNS server
+  page: https://adguard.com
+  category: networking
+  default-credentials: web setup
+  supported-archs:
+    - arm
+    - arm64
+    - x86
+  services:
+    adguardhome:
+      image: docker.io/adguard/adguardhome:latest
+      container_name: adguardhome
+      ports:
+        - "53:53/tcp:dns"
+        - "53:53/udp:dns"
+        - "3000:3000/tcp:setup"
+        - "8080:80/tcp:web"
+      volumes:
+        - work:/opt/adguardhome/work
+        - conf:/opt/adguardhome/conf
+      restart: unless-stopped
+
+- name: whoami
+  descr: Tiny Go webserver that prints OS information and HTTP request
+  category: networking
+  supported-archs:
+    - arm
+    - arm64
+    - x86
+  services:
+    whoami:
+      image: docker.io/traefik/whoami:latest
+      ports:
+        - "8089:80:web"
+      restart: unless-stopped
